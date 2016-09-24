@@ -1,4 +1,4 @@
-All TAL statements behave almost exactly as in ZPT, except for `tal:no-call` which is not yet implemented (if you need it, holler). `data-tcondition (tal:condition in ZPT)` and `data-tomit-tag (tal:omit-tag in ZPT)` must cast their expression to a boolean, which follows the rules described for [Not expressions](#tales.not).
+All TAL statements behave almost exactly as in ZPT, except for `tal:no-call` which is not yet implemented (if you need it, holler). `data-tcondition (tal:condition in ZPT)` and `data-tomit-tag (tal:omit-tag in ZPT)` must cast their expression to a boolean, which follows the rules described for [Not expressions](https://github.com/davidcana/JSPT/wiki/TALES-Expression-Syntax).
 
 ### Repeat expressions
 
