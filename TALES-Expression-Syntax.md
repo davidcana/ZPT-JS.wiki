@@ -15,16 +15,17 @@ Integer, float and boolean literals are defined in the same way as in the Javasc
 
 A variable is either predefined, defined via a `data-tdefine` attribute, or passed in to the template at runtime. The following variables are predefined:
 
-*   `repeat` see `[ZPT reference](https://docs.zope.org/zope2/zope2book/AppendixC.html#repeat-repeat-an-element)`
+*   `repeat` see [ZPT reference](https://docs.zope.org/zope2/zope2book/AppendixC.html#repeat-repeat-an-element)
 
 The `here` variable (the context) is not defined in JSPT; it is implicit. The scope of all variables in context is global. Take a look to <a href="">examples</a> to understand how you can define variables of the context.
 The scope of the variables defined via a `data-tdefine` attribute is local. An example:
 
-<pre><div data-tdefine="a number">
-    <span data-treplace="a">5</span>
-</div>
-<span data-treplace="a">null</span>
-      </pre>
+<pre>
+&lt;div data-tdefine="a number"&gt;
+    &lt;span data-treplace="a">5&lt;/span&gt;
+&lt;/div&gt;
+&lt;span data-treplace="a">null&lt;/span&gt;
+</pre>
 
 At the first replace the value in `number` will be used. At the second replace, a `null` value (the `a` variable is out of scope).
 The following variables are defined in ZPT but not in JSPT: `here, template, resolver, options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in JSPT: `nothing, default, attrs`. If you need these, holler.
@@ -101,9 +102,9 @@ The list of available boolean expressions are:
 
 All operators uses lazy evaluation. OR and AND expressions support 2 or more operators. COND expression only support 3\. An example:
 
-*   `<p data-tcondition="and: ( exists:here/pets/dog ) ( not:here/pets/dog/badDog )"> Good Dog</p>`
-*   `<p data-tcondition="or: isFridayNight isSaturday isSunday"> Yeah!</p>`
-*   `<p data-tcontent="cond: isFridayNight 'Yeah!' 'Oh!'"> What?</p>`
+*   `&lt;p data-tcondition="and: ( exists:here/pets/dog ) ( not:here/pets/dog/badDog )"&gt; Good Dog&lt;/p&gt;`
+*   `&lt;p data-tcondition="or: isFridayNight isSaturday isSunday"> Yeah!&lt;/p&gt;`
+*   `&lt;p data-tcontent="cond: isFridayNight 'Yeah!' 'Oh!'"> What?&lt;/p&gt;`
 
 ### Comparison expressions
 
