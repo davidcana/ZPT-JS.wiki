@@ -4,11 +4,11 @@ METAL statements behave exactly as in ZPT. The only difference, which is really 
 
 Local macros are defined at the same HTML file where they are invoked. An example of definition of a local macro:
 
-> &lt;ul data-mdefine-macro="list"&gt;
->     &lt;li data-trepeat="item items"&gt;
->         &lt;span data-tcontent="item"&gt;An item&lt;/span&gt;
->     &lt;/li&gt;
-> &lt;/ul&gt;
+    &lt;ul data-mdefine-macro="list"&gt;
+        &lt;li data-trepeat="item items"&gt;
+            &lt;span data-tcontent="item"&gt;An item&lt;/span&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;
 
 That macro generates an unordered list iterating through the `items` variable. Let's invoke them; to do this, the next HTML code must be at the same file.
 
