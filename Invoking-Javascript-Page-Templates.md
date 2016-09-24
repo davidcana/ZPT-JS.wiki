@@ -52,4 +52,4 @@ The invokation of JSPT is at:
     
     jspt.run( document.body, dictionary );
     
-The fist argument sets the DOM node where JPST will search its custom HTML tags. The second one is the dictionary, a Javascript object that will be available to all custom HTML tags of JSPT.
+The first argument sets the DOM node where JPST will search its custom HTML tags. The second one is the dictionary, a Javascript object that will be available to all custom HTML tags of JSPT.
