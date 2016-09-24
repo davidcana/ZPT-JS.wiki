@@ -29,15 +29,12 @@ At the first replace the value in `number` will be used. At the second replace, 
 The following variables are defined in ZPT but not in JSPT: `here, template, resolver, options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in JSPT: `nothing, default, attrs`. If you need these, holler.
 
 #### Path traversal
+Following the initial path element, path elements are either properties or methods of the preceding object. Examples:
 
-Following the initial path element, path elements are either properties or methods of the preceding object. Example:
-`object.name` will search for a property `name` or a method `name()` in the passed object.
-
-Some examples more:
-
-*   `object1.doSomething( 9, 8 )` will run `doSomething` method in `object1` with `9` and `8` as arguments.
-*   `object2.values.length` will run `values` method in `object2` and get its length.
-*   `object3.getItem( itemName )` will get the item identified by `itemName` variable.
+*   `object.name` will search for a property `name` in the passed object.
+*   `object/name()` will search for a method `name()` in the passed object.
+*   `object/name( arg1, arg2 )` will search for a method `name()` in the passed object and pass `arg1` and `arg2` as parameters.
+*   `object/name()/name2()` will search for a method `name()` in the passed object and then search for a method `name2()`.
 
 The last element in a path expression may resolve to `null`, but if an intermediate element resolves to `null` an `Exception` will be thrown.
 
