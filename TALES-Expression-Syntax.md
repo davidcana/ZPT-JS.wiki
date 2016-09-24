@@ -26,6 +26,14 @@ The scope of the variables defined via a `data-tdefine` attribute is local. An e
     <span data-treplace="a">null</span>
 
 At the first replace the value in `number` will be used. At the second replace, a `null` value (the `a` variable is out of scope).
+
+Global variables are also implemented. Their scope is all document after their definition:
+
+    <div data-tdefine="global a number">
+        <span data-treplace="a">5</span>
+    </div>
+    <span data-treplace="a">5</span>
+
 The following variables are defined in ZPT but not in JSPT: `here, template, resolver, options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in JSPT: `nothing, default, attrs`. If you need these, holler.
 
 #### Path traversal
