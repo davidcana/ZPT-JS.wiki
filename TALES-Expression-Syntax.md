@@ -20,12 +20,10 @@ A variable is either predefined, defined via a `data-tdefine` attribute, or pass
 The `here` variable (the context) is not defined in JSPT; it is implicit. The scope of all variables in dictionary is global. Take a look to examples to understand how you can define variables of the dictionary.
 The scope of the variables defined via a `data-tdefine` attribute is local. An example:
 
-<pre>
-&lt;div data-tdefine="a number"&gt;
-    &lt;span data-treplace="a">5&lt;/span&gt;
-&lt;/div&gt;
-&lt;span data-treplace="a">null&lt;/span&gt;
-</pre>
+    <div data-tdefine="a number">
+        <span data-treplace="a">5</span>
+    </div>
+    <span data-treplace="a">null</span>
 
 At the first replace the value in `number` will be used. At the second replace, a `null` value (the `a` variable is out of scope).
 The following variables are defined in ZPT but not in JSPT: `here, template, resolver, options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in JSPT: `nothing, default, attrs`. If you need these, holler.
