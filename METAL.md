@@ -12,14 +12,14 @@ Local macros are defined at the same HTML file where they are invoked. An exampl
 
 That macro generates an unordered list iterating through the `items` variable. Let's invoke them; to do this, the next HTML code must be at the same file.
 
-> &lt;div data-tdefine="items [10 20 30]" data-muse-macro="list"&gt;
->     Macro goes here
-> &lt;/div&gt;
+    <div data-tdefine="items [10 20 30]" data-muse-macro="list">
+        Macro goes here
+    </div>
 
 ### External macros
 
 External macros are defined at a different page that where they are invoked. It only differs how they are invoked; if we want to invoke the macro `list` defined in `macros.html` file:
 
-> &lt;div data-tdefine="items [10 20 30]" data-muse-macro="list/macros.html"&gt;
->     Macro goes here
-> &lt;/div&gt;
+    <div data-tdefine="items [10 20 30]" data-muse-macro="list/macros.html">
+        Macro goes here
+    </div>
