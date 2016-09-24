@@ -122,6 +122,22 @@ Some examples:
 *   `equals: assets liabilities anObject`
 *   `greater: 10 ( +: children pets )`
 
+### JQuery expressions
+
+JSPT supports some jquery expressions:
+    <div>
+        <div>value1 = <span id="value1" class="values">10</span></div>
+        <div>value2 = <span id="value2" class="values">20</span></div>
+        <div>value3 = <span id="value3" class="values">30</span></div>
+    </div>
+
+    <div>
+        <div data-tcontent="$('#value1')">must be 10</div>
+        <div data-tcontent="$('.values')">must be 10,20,30</div>
+        <div data-tcontent="+: $('.values')">must be 10 + 20 + 30 = 60</div>
+        <div data-tcontent="+: 100 $( '.values' )">must be 100 + 10 + 20 + 30 = 160</div>
+    </div>
+
 ### Other expressions
 
 String expressions behave exactly as in ZPT. Python expressions are not supported in JSPT.
