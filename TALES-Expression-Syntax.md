@@ -125,6 +125,7 @@ Some examples:
 ### JQuery expressions
 
 JSPT supports some jquery expressions:
+
     <div>
         <div>value1 = <span id="value1" class="values">10</span></div>
         <div>value2 = <span id="value2" class="values">20</span></div>
