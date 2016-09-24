@@ -17,7 +17,7 @@ A variable is either predefined, defined via a `data-tdefine` attribute, or pass
 
 *   `repeat` see [ZPT reference](https://docs.zope.org/zope2/zope2book/AppendixC.html#repeat-repeat-an-element)
 
-The `here` variable (the context) is not defined in JSPT; it is implicit. The scope of all variables in context is global. Take a look to <a href="">examples</a> to understand how you can define variables of the context.
+The `here` variable (the context) is not defined in JSPT; it is implicit. The scope of all variables in dictionary is global. Take a look to examples to understand how you can define variables of the dictionary.
 The scope of the variables defined via a `data-tdefine` attribute is local. An example:
 
 <pre>
