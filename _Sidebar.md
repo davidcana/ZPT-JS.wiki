@@ -7,4 +7,4 @@
 1. [TALES Expression Syntax](/davidcana/JSPT/wiki/TALES-Expression-Syntax)
 1. [TAL Statements](/davidcana/JSPT/wiki/TAL-Statements)
 1. [METAL](/davidcana/JSPT/wiki/METAL)
-1. [Invoking Page Templates](/davidcana/JSPT/wiki/Invoking-Page-Templates)
+1. [Invoking Page Templates](/davidcana/JSPT/wiki/Invoking-Javascript-Page-Templates)
