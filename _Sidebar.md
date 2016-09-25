@@ -7,4 +7,4 @@
 1. [TALES Expression Syntax](/davidcana/ZPT-JS/wiki/TALES-Expression-Syntax)
 1. [TAL Statements](/davidcana/ZPT-JS/wiki/TAL-Statements)
 1. [METAL](/davidcana/ZPT-JS/wiki/METAL)
-1. [Invoking ZPT-JS](/davidcana/ZPT-JS/wiki/Invoking-ZPT-JS)
+1. [Using ZPT-JS](/davidcana/ZPT-JS/wiki/Invoking-ZPT-JS)
