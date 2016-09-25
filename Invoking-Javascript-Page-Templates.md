@@ -1,10 +1,10 @@
-But, how can we use JSPT? The `dictionary` is used to define global variables.
+But, how can we use ZPT-JS? The `dictionary` is used to define global variables.
 
     <!DOCTYPE html>
     <html>
         <head>
             <meta charset="utf-8">
-            <title>Some JSPT examples</title>
+            <title>Some ZPT-JS examples</title>
             
             <script src="https://code.jquery.com/jquery-2.0.3.js"></script>
             <script src="../dist/jspt.js"></script>
@@ -48,8 +48,8 @@ But, how can we use JSPT? The `dictionary` is used to define global variables.
         </body>
     </html>
 
-The invokation of JSPT is at:
+The invokation of ZPT-JS is at:
     
     jspt.run( document.body, dictionary );
     
-The first argument sets the DOM node where JPST will search its custom HTML tags. The second one is the dictionary, a Javascript object that will be available to all custom HTML tags of JSPT.
+The first argument sets the DOM node where ZPT-JS will search its custom HTML tags. The second one is the dictionary, a Javascript object that will be available to all custom HTML tags of ZPT-JS.
