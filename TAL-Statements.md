@@ -2,7 +2,7 @@ All TAL statements behave almost exactly as in ZPT, except for `tal:no-call` whi
 
 ### Repeat expressions
 
-There are a few minor variations for `tal:repeat`. The repeat expression must evaluate to an array. The repeat variables `Letter` and `Roman` have been changed in JSPT to `capitalLetter` and `capitalRoman`.
+There are a few minor variations for `tal:repeat`. The repeat expression must evaluate to an array. The repeat variables `Letter` and `Roman` have been changed in ZPT-JS to `capitalLetter` and `capitalRoman`.
 
 ### Lists expressions
 
