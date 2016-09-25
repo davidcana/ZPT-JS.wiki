@@ -1,4 +1,4 @@
-The order evaluation of attributes in JSPT is not equal than ZPT's. The new order is:
+The order evaluation of attributes in ZPT-JS is not equal than ZPT's. The new order is:
 
 1.  `data-trepeat`
 2.  `data-ton-error`
