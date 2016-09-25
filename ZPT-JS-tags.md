@@ -1,6 +1,6 @@
 The name of tags are not the same because if they were the resulting HTML douments will not be well formed. The list of tags with their equivalences are:
 
-| ZPT tag name | JSPT tag name | Description |
+| ZPT tag name | ZPT-JS tag name | Description |
 |----------|:-------------:|------:|
 | metal:define-macro | data-mdefine-macro | Defines a macro |
 | metal:define-slot | data-mdefine-slot | Defines a slot to make possible to fill it later |
@@ -17,4 +17,4 @@ The name of tags are not the same because if they were the resulting HTML doumen
 
 The tags can be changed. Customize the `defaultTag` variable in `js/app/jsptContext.js` file. You can also use `jsptContext.setTags( tags )` to define the tags programmatically.
 
-Important: **after this point we will refer to tags as the JSPT tag name**.
+Important: **after this point we will refer to tags as the ZPT-JS tag name**.
