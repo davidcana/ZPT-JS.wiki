@@ -1,6 +1,6 @@
-## Javascript Page Templates
+## Zenon Page Templates - Javascript (ZPT-JS)
 
-**JSPT is a Javascript implementation of Zope Page Templates (ZPT).**
+**ZPT-JS is a Javascript implementation of Zope Page Templates (ZPT).**
 
 ***
 Zope Page Templates are a web page generation tool. They help programmers and designers collaborate in producing dynamic web pages for Zope web applications. Designers can use them to maintain pages without having to abandon their tools, while preserving the work required to embed those pages in an application.
