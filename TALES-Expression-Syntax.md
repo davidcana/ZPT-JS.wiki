@@ -106,8 +106,8 @@ The list of available boolean expressions are:
 All operators uses lazy evaluation. OR and AND expressions support 2 or more operators. COND expression only support 3\. An example:
 
 *   `<p data-tcondition="and: ( exists:here/pets/dog ) ( not:here/pets/dog/badDog )"> Good Dog</p>`
-*   `&lt;p data-tcondition="or: isFridayNight isSaturday isSunday"> Yeah!&lt;/p&gt;`
-*   `&lt;p data-tcontent="cond: isFridayNight 'Yeah!' 'Oh!'"> What?&lt;/p&gt;`
+*   `<p data-tcondition="or: isFridayNight isSaturday isSunday"> Yeah!</p>`
+*   `<p data-tcontent="cond: isFridayNight 'Yeah!' 'Oh!'"> What?<p>`
 
 ### Comparison expressions
 
