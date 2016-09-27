@@ -21,3 +21,13 @@ Another ways of using lists is as range expressions:
 *   `data-trepeat="c [1:5]"` iterates using `c` through 1,2,3,4 and 5
 *   `data-trepeat="c [1:7:2]"` iterates using `c` through 1,3,5 and 7
 *   `data-trepeat="c [:5]"` iterates using `c` through 0,1,2,3,4 and 5
+
+Lists are very versatile:
+
+*   `[1:3 10]` evaluates to 1,2,3 and 10
+*   `[4 1:3 10]` evaluates to 4,1,2,3 and 10
+
+...and can be used in arithmethic operations:
+
+*   `+: [1:3 10]` evaluates to 1+2+3+10 = 16
+*   `+: [4 1:3 10]` evaluates to 4+1+2+3+10 = 20
