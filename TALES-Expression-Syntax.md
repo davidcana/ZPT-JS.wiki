@@ -72,7 +72,7 @@ It evaluates as a boolean expression. If the expression is any of the next:
 *   `false`
 *   `0`
 
-the expression evaluates to `false`. Otherwise the expression evaluates to `true`.
+the expression evaluates to `false`. Otherwise the expression evaluates to `true`.  If an exception is thrown trying to evaluate the expression, it evaluates to `false`.
 
 ### Not expressions
 
