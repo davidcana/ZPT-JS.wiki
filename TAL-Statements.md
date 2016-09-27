@@ -31,3 +31,7 @@ Lists are very versatile:
 
 *   `+: [1:3 10]` evaluates to 1+2+3+10 = 16
 *   `+: [4 1:3 10]` evaluates to 4+1+2+3+10 = 20
+
+Don't forget to not use spaces inside ranges!
+
+*    `[ 1 : 3 ]` will not work!
