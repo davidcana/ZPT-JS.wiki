@@ -101,9 +101,9 @@ The list of available boolean expressions are:
 
 *   `or: x y` -> boolean or of expressions x and y
 *   `and: x y` -> boolean and of expressions x and y
-*   `cond: x y z` -> evaluate as boolean x; if true return y, otherwise return z
+*   `cond: x y z` -> evaluate as boolean x; if `true` return y, otherwise return z
 
-All operators uses lazy evaluation. OR and AND expressions support 2 or more operators. COND expression only support 3\. An example:
+All operators uses lazy evaluation. `OR` and `AND` expressions support 2 or more operators. `COND` expression only support 3\. An example:
 
 *   `<p data-tcondition="and: ( exists:here/pets/dog ) ( not:here/pets/dog/badDog )"> Good Dog</p>`
 *   `<p data-tcondition="or: isFridayNight isSaturday isSunday"> Yeah!</p>`
