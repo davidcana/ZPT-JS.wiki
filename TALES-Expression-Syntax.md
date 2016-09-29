@@ -39,7 +39,7 @@ The following variables are defined in ZPT but not in ZPT-JS: `here, template, r
 #### Path traversal
 Following the initial path element, path elements are either properties or methods of the preceding object. Examples:
 
-*   `object.name` will search for a property `name` in the passed object.
+*   `object/name` will search for a property `name` in the passed object.
 *   `object/name()` will search for a method `name()` in the passed object.
 *   `object/name( arg1, arg2 )` will search for a method `name()` in the passed object and pass `arg1` and `arg2` as parameters.
 *   `object/name()/name2()` will search for a method `name()` in the passed object and then search for a method `name2()`.
