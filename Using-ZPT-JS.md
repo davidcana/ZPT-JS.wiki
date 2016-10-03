@@ -53,3 +53,9 @@ The invokation of ZPT-JS is at:
     zpt.run( document.body, dictionary );
     
 The first argument sets the DOM node where ZPT-JS will search its custom HTML tags. The second one is the dictionary, a Javascript object that will be available to all custom HTML tags of ZPT-JS.
+
+An alternative way of invokation is as a jquery plugin:
+
+    $( 'body' ).zpt({
+        dictionary: dictionary
+    });
