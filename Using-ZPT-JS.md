@@ -27,7 +27,7 @@ But, how can we use ZPT-JS? The `dictionary` is used to define global variables.
             items: [ 'item0', 'item1', 'item2' ]
         };
 
-        jspt.run( document.body, dictionary );
+        zpt.run( document.body, dictionary );
     });
 
             </script>
