@@ -50,6 +50,6 @@ But, how can we use ZPT-JS? The `dictionary` is used to define global variables.
 
 The invokation of ZPT-JS is at:
     
-    jspt.run( document.body, dictionary );
+    zpt.run( document.body, dictionary );
     
 The first argument sets the DOM node where ZPT-JS will search its custom HTML tags. The second one is the dictionary, a Javascript object that will be available to all custom HTML tags of ZPT-JS.
