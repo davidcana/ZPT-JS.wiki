@@ -15,6 +15,6 @@ The name of tags are not the same because if they were the resulting HTML doumen
 | tal:repeat | data-trepeat | Repeat an element |
 | tal:replace | data-treplace | Replace the content of an element and remove the element leaving the content |
 
-The tags can be changed. Customize the `defaultTag` variable in `js/app/jsptContext.js` file. You can also use `jsptContext.setTags( tags )` to define the tags programmatically.
+The tags can be changed. Customize the `defaultTag` variable in `js/app/zptContext.js` file. You can also use `zptContext.setTags( tags )` to define the tags programmatically.
 
 Important: **after this point we will refer to tags as the ZPT-JS tag name**.
