@@ -1,7 +1,7 @@
 All TAL statements behave almost exactly as in ZPT, except:
 
 *   `tal:no-call`: not yet implemented
-*   `data-tcondition` and `data-tomit-tag`: must cast their expression to a boolean, which follows the rules described for [Not expressions](#tales.not).
+*   `data-tcondition` and `data-tomit-tag`: must cast their expression to a boolean, which follows the rules described for [Not expressions](/davidcana/ZPT-JS/wiki/TALES-Expression-Syntax#tales.not).
 *   `data-treplace` and `data-tomit-tag`: because ZPT-JS modifies directly the template (ZPT generates a new document), these tags are REMOVED when they are not inside a macro definition. So if you update the dictionary a run ZPT-JS a second time these tags does not exist yet. If you need this to work place `data-treplace` and `data-tomit-tag` inside a macro definition and invoke it. See [macros](/davidcana/ZPT-JS/wiki/METAL).
 
 ### Repeat expressions
