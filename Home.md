@@ -113,12 +113,10 @@ A sample of a ZPT-JS template:
             <h1>Macros</h1>
             
             <h2>Macro invokation - Dynamic macro using 1 slot (items = [10 20 30])</h2>
-            <div>
-                <span data-tdefine="items [10 20 30]" data-muse-macro="dynamicListWith1Slot">
-                    <em data-mfill-slot="additional_info">
-                        Make sure to check out our <a href="/specials">specials</a>.
-                    </em>
-                </span>
+            <div data-tdefine="items [10 20 30]" data-muse-macro="dynamicListWith1Slot">
+                <em data-mfill-slot="additional_info">
+                    Make sure to check out our <a href="/specials">specials</a>.
+                </em>
             </div>
             
             <h2>Macro definition - Dynamic macro using 1 slot</h2>
