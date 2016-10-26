@@ -22,8 +22,8 @@ Some examples of i18n tags in action:
 
 *   `<img src="image.png" data-iattributes="title 'Hello world!'">` adds an i18n title to the image.
 
-*   defines a `msg` variable with the i18n message of `'Hello world!'`.
-*   sets the i18n message of `'Oh, noooo!'` as the message to show if an error occurs.
+*   `<li data-idefine="msg 'Hello world!'">` defines a `msg` variable with the i18n message of `'Hello world!'`.
+*   `<body data-ion-error="'Oh, noooo!'">` sets the i18n message of `'Oh, noooo!'` as the message to show if an error occurs.
 *   `<span data-ireplace="'Hello world!'"></span>`replaces the `span` tag by the i18n message of `'Hello world!'`.
 
 #### Working with domains
