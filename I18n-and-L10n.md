@@ -76,6 +76,15 @@ Some remarks about this:
 
 The list of i18n tags with their twins TAL tags is:
 
+| TAL tag name | I18N tag name | Description |
+|----------|:-------------:|------:|
+|  | data-idomain | Defines a i18n domain |
+| data-tattributes | data-iattributes | Replace the value of one or more attributes |
+| data-tcontent | data-icontent | Replace the content of the element |
+| data-tdefine | data-idefine | Define one or more variables |
+| data-ton-error | data-ion-error | Handle errors |
+| data-treplace | data-ireplace | Replace the content of an element and remove the element leaving the content |
+
 Some examples of i18n tags in action:
 
 *   `<img src="image.png" data-iattributes="title 'Hello world!'">` adds an i18n title to the image.
