@@ -77,7 +77,7 @@ Some remarks about this:
 The list of i18n tags with their twins TAL tags is:
 
 | TAL tag name | I18N tag name | Description |
-|----------|:-------------:|------:|
+|--------------|:-------------:|------------:|
 |  | data-idomain | Defines a i18n domain |
 | data-tattributes | data-iattributes | Replace the value of one or more attributes |
 | data-tcontent | data-icontent | Replace the content of the element |
