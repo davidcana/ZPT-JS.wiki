@@ -106,3 +106,24 @@ The first `data-icontent` will search only in `i18n-ES1`. The second one will se
 #### Loading messages from JSON files
 
 ZPT-JS makes it easy loading i18n messages from JSON files:
+
+     $(function () {
+        "use strict";
+        
+        var esJSONFileName = 'i18n/es.json';
+        var enJSONFileName = 'i18n/en.json';
+        
+        var jsonFiles = [ esJSONFileName , enJSONFileName ];
+        
+        translator.loadAsync( jsonFiles , callback );
+        
+        function callback( i18nMap ){
+            
+            var dictionary = {
+                'i18n-ES' : new I18n( 'es', i18nMap[ esJSONFileName ] ),
+                'i18n-EN' : new I18n( 'en', i18nMap[ enJSONFileName ] )
+            };
+            
+            zpt.run( document.body, dictionary );
+        }
+    });
