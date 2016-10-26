@@ -1,0 +1,41 @@
+### I18n and l10n
+
+#### Basics about i18n
+
+Nowadays ZPT-JS has some i18n capabilities. How do they work? Let's see an example:
+
+Some remarks about this:
+
+*   The dictionary must contain at least one instance per supported language of `I18n` class. The constructor accepts 2 arguments; the first is the language of the messages and the second is a map (keys are the id of the messages and values the message themselves). The format of the messages must complain [ICU standards](http://userguide.icu-project.org/formatparse/messages).
+*   The `data-idomain` attribute defines the `I18n` to use.
+*   The `data-icontent` attribute is similar to `data-icontent`. It also evaluates an expression but then it searches that value into the messages.
+*   The expression `'Hello world!'` is a literal, but `'Results msg', GENDER 'male', RES 10` is a little more complex:
+    1.  The first item is the message id: `'Results msg'`.
+    2.  The rest are variables used to build the message: `GENDER 'male'` defines a `GENDER` variable with `'male'` as value.
+    3.  `RES 10` defines a `RES` variable with `10` as value.
+
+#### I18n tags
+
+The list of i18n tags with their twins TAL tags is:
+
+Some examples of i18n tags in action:
+
+*   `![](image.png)` adds an i18n title to the image.
+
+*   defines a `msg` variable with the i18n message of `'Hello world!'`.
+*   sets the i18n message of `'Oh, noooo!'` as the message to show if an error occurs.
+*   `<span data-ireplace="'Hello world!'"></span>`replaces the `span` tag by the i18n message of `'Hello world!'`.
+
+#### Working with domains
+
+In the previous example the domain was a simple `I18n` instance. This forces to use a big map with all the messages. This can be awful if the amount of messages is big. `data-idomain` tag supports also a list of `I18n` instances, so the messages will be searched in the same order.
+
+Therefore, `data-idomain="i18n-ES1 i18n-ES2"` allows to organise your i18n messages in 2 maps. The first one can contain general messages and the second one more particular messages (for example).
+
+`data-idomain` also supports nested definitions:
+
+The first `data-icontent` will search only in `i18n-ES1`. The second one will search first in `i18n-ES2` and if it is not found will search in `i18n-ES1`.
+
+#### Loading messages from JSON files
+
+ZPT-JS makes it easy loading i18n messages from JSON files:
