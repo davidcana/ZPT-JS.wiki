@@ -20,7 +20,7 @@ The list of i18n tags with their twins TAL tags is:
 
 Some examples of i18n tags in action:
 
-*   `![](image.png)` adds an i18n title to the image.
+*   `<img src="image.png" data-iattributes="title 'Hello world!'">` adds an i18n title to the image.
 
 *   defines a `msg` variable with the i18n message of `'Hello world!'`.
 *   sets the i18n message of `'Oh, noooo!'` as the message to show if an error occurs.
