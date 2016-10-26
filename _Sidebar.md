@@ -8,4 +8,5 @@
 1. [TAL Statements](/davidcana/ZPT-JS/wiki/TAL-Statements)
 1. [METAL](/davidcana/ZPT-JS/wiki/METAL)
 1. [Formatters](/davidcana/ZPT-JS/wiki/Formatters)
+1. [I18n and L10n](/davidcana/ZPT-JS/wiki/I18n-and-L10n)
 1. [Building and testing](/davidcana/ZPT-JS/wiki/Building-and-testing)
