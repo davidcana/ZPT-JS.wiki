@@ -92,6 +92,15 @@ Therefore, `data-idomain="i18n-ES1 i18n-ES2"` allows to organise your i18n messa
 
 `data-idomain` also supports nested definitions:
 
+    <div data-idomain="i18n-ES1">
+       <span data-icontent="'Hello world!'">
+            ¡Hola mundo!
+       </span>
+       <span data-idomain="i18n-ES2" data-icontent="'Hello world!'">
+            ¡¡¡Hola mundo 2!!!
+       </span>
+    </div> 
+
 The first `data-icontent` will search only in `i18n-ES1`. The second one will search first in `i18n-ES2` and if it is not found will search in `i18n-ES1`.
 
 #### Loading messages from JSON files
