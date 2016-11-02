@@ -125,3 +125,32 @@ ZPT-JS makes it easy loading i18n messages from JSON files:
             zpt.run( document.body, dictionary );
         }
     });
+
+#### Numbers
+
+ZPT-JS uses [Intl](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Intl) as i18n API for numbers. Let's see some examples:
+
+*   `<span data-tcontent="trNumber: 1355.23">` formats that number depending on the active i18n domain (_1,355.23_ in english, _1.355,23_ in spanish...).
+*   `<span data-tcontent="trNumber: 1355.23643 ( maximumFractionDigits 3 )">` formats that number depending on the active i18n domain and using a maximum of 3 fraction digits (_1,355.236_ in english, _1.355,236_ in spanish...).
+*   `<span data-tcontent="trNumber: 1355.23643 ( maximumFractionDigits 3; minimumIntegerDigits 6 )">` formats that number depending on the active i18n domain and using a maximum of 3 fraction digits and a minimum of 6 integer digits (_001,355.236_ in english, _001.355,236_ in spanish...).
+
+Take a look on [NumberFormat options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat) to see all available options.
+
+#### Currencies
+
+ZPT-JS uses [Intl](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Intl) as i18n API for currencies. Let's see some examples:
+
+*   `<span data-tcontent="trCurrency: 'EUR' 1355.23">` formats that number depending on the active i18n domain and using that currency (_€ 1,355.23_ in english, _1.355,23 €_ in spanish...).
+*   `<span data-tcontent="trCurrency: 'USD' 1355.23 ( currencyDisplay 'name' )">` uses the name of the currency (_1,355.23 US dollars_ in english, _1.355,23 € dólares estadounidenses_ in spanish...).
+
+Options are the same as numbers ([NumberFormat options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat)) plus some specific options of currencies.
+
+#### Dates and times
+
+ZPT-JS uses [Intl](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Intl) as i18n API for date and times. Let's see some examples:
+
+*   `<span data-tcontent="trDate: ( js: new Date( Date.UTC( 2012, 11, 21, 3, 0, 0 ) ) )">` formats that date depending on the active i18n domain (_12/21/2012_ in english, _21/12/2012_ in spanish...).
+*   `<span data-tcontent="trDate: ( js: new Date( Date.UTC( 2012, 11, 21, 3, 0, 0 ) ) ) ( weekday 'long'; year 'numeric'; month 'long'; day 'numeric' )">` formats that date with some options (_Friday, December 21, 2012_ in english, _viernes, 21 de diciembre de 2012_ in spanish...).
+*   `<span data-tcontent="trDate: ( js: new Date( Date.UTC( 2012, 11, 21, 3, 0, 0 ) ) ) ( hour 'numeric'; minute 'numeric'; second 'numeric' )">` formats that date with some options (_4:00:00 AM_ in english, _4:00:00_ in spanish...).
+
+Take a look on [DateTimeFormat options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) to see all available options.
