@@ -4,48 +4,59 @@
 
 Nowadays ZPT-JS has some i18n capabilities. How do they work? Let's see an example:
 
+i18n.js
+    "use strict";
+
+    var zpt = require( 'zpt' );
+
+    var msg = {
+        en : {},
+        es : {}
+    };
+
+    /* English i18n messages */
+    msg.en[ '/CONF/' ] = {
+        language: 'en',
+        locale: 'en-US'
+    };
+    msg.en[ 'Hello world!' ] = 'Hello world!';
+    msg.en[ 'Results msg' ] = '{GENDER, select, male{He} female{She} other{They} }' +
+        ' found ' +
+        '{RES, plural, =0{no results} one{1 result} other{# results} }';
+
+    /* Spanish i18n messages */
+    msg.es[ '/CONF/' ] = {
+        language: 'es',
+        locale: 'es-ES'
+    };
+    msg.es[ 'Hello world!' ] = '¡Hola mundo!';
+    msg.es[ 'Results msg' ] = '{ GENDER, select, male{Él} female{Ella} other{Ellos} }' +
+        ' ' +
+        '{ RES, plural, =0{no } other{} }' +
+        '{ GENDER, select, male{ha} female{ha} other{han} }' +
+        ' encontrado ' +
+        '{ RES, plural, =0{ningún resultado} one{un único resultado} other{# resultados} }';
+
+    var dictionary = {
+        'i18n-ES': new zpt.I18n( 'es', msg[ 'es' ] ),
+        'i18n-EN': new zpt.I18n( 'en', msg[ 'en' ] )
+    };
+
+    // Parse template
+    zpt.run({
+        root: document.body,
+        dictionary: dictionary
+    });
+
+i18n.html
+
     <!DOCTYPE html>
     <html lang="es">
         <head>
             <meta charset="utf-8">
             <title>Some I18n examples</title>
-            
-            <script src="https://code.jquery.com/jquery-2.0.3.js"></script>
-            <script src="../js/lib/messageformat.js"></script>
-            <script src="../dist/zpt-0.4.0.js"></script>
-            <script>
-    $(function () {
-        "use strict";
-        
-        var msg = {
-            en : {},
-            es : {}
-        };
-        
-        /* English */
-        msg.en[ 'Hello world!' ] = 'Hello world!';
-        msg.en[ 'Results msg' ] = '{GENDER, select, male{He} female{She} other{They} }' +
-            ' found ' +
-            '{RES, plural, =0{no results} one{1 result} other{# results} }';
-        
-        /* Spanish i18n messages */
-        msg.es[ 'Hello world!' ] = '¡Hola mundo!';
-        msg.es[ 'Results msg' ] = '{ GENDER, select, male{Él} female{Ella} other{Ellos} }' +
-            ' ' +
-            '{ RES, plural, =0{no } other{} }' +
-            '{ GENDER, select, male{ha} female{ha} other{han} }' +
-            ' encontrado ' +
-            '{ RES, plural, =0{ningún resultado} one{un único resultado} other{# resultados} }';
-        
-        var dictionary = {
-            'i18n-ES': new I18n( 'es', msg[ 'es' ] ),
-            'i18n-EN': new I18n( 'en', msg[ 'en' ] )
-        };
 
-        zpt.run( document.body, dictionary );
-    });
-
-            </script>
+            <script src="zpt.js"></script>
         </head>
         <body>
             <h1>Some I18n expressions</h1>
@@ -105,26 +116,29 @@ The first `data-tcontent` will search only in `i18n-ES1`. The second one will se
 
 ZPT-JS makes it easy loading i18n messages from JSON files:
 
-     $(function () {
-        "use strict";
+    "use strict";
+
+    var zpt = require( 'zpt' );
+
+    var esJSONFileName = 'i18n/es1.json';
+    var enJSONFileName = 'i18n/en1.json';
+
+    var jsonFiles = [ esJSONFileName , enJSONFileName ];
+
+    zpt.i18nHelper.loadAsync( jsonFiles , callback );
+
+    function callback( i18nMap ){
         
-        var esJSONFileName = 'i18n/es.json';
-        var enJSONFileName = 'i18n/en.json';
+        var dictionary = {
+            'i18n-ES' : new zpt.I18n( 'es', i18nMap[ esJSONFileName ] ),
+            'i18n-EN' : new zpt.I18n( 'en', i18nMap[ enJSONFileName ] )
+        };
         
-        var jsonFiles = [ esJSONFileName , enJSONFileName ];
-        
-        translator.loadAsync( jsonFiles , callback );
-        
-        function callback( i18nMap ){
-            
-            var dictionary = {
-                'i18n-ES' : new I18n( 'es', i18nMap[ esJSONFileName ] ),
-                'i18n-EN' : new I18n( 'en', i18nMap[ enJSONFileName ] )
-            };
-            
-            zpt.run( document.body, dictionary );
-        }
-    });
+        zpt.run({
+            root: document.body,
+            dictionary: dictionary
+        });
+    }
 
 #### Numbers
 
