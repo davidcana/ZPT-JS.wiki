@@ -5,4 +5,4 @@ ZPT-JS uses [Grunt](http://gruntjs.com/) as task runner tool. If you want to mod
     $ npm run server   // Run a beefy server to make it easy to test ZPT-JS without browserifying by hand
     $ grunt compress   // Compress files and folders of this project into dist/zpt_yyyy-mm-dd_hhmm.tar.gz
 
-ZPT-JS uses [QUnit](https://qunitjs.com/) as testing framework. For testing ZPT-JS open test/index.html with your favourite browser.
+ZPT-JS uses [QUnit](https://qunitjs.com/) as testing framework. For testing ZPT-JS open 'test/index.html' with your favourite browser.
