@@ -5,6 +5,7 @@
 Nowadays ZPT-JS has some i18n capabilities. How do they work? Let's see an example:
 
 i18n.js
+
     "use strict";
 
     var zpt = require( 'zpt' );
