@@ -2,39 +2,39 @@ But, how can we use ZPT-JS? The `dictionary` is used to define global variables.
 
 An example of invoking ZPT-JS using require:
 
-"use strict";
+    "use strict";
 
-var zpt = require( 'zpt' );
+    var zpt = require( 'zpt' );
 
-var dictionary = { 
-    aString: "string",
-    doggy: false,
-    number1: 1,
-    number100: 100,
-    user: {
-        name: "Bob", 
-        age: function( ){
-            return 25;
-        }
-    },
-    items: [ 'item0', 'item1', 'item2' ]
-};
+    var dictionary = { 
+        aString: "string",
+        doggy: false,
+        number1: 1,
+        number100: 100,
+        user: {
+            name: "Bob", 
+            age: function( ){
+                return 25;
+            }
+        },
+        items: [ 'item0', 'item1', 'item2' ]
+    };
     
-zpt.run({
-    root: document.body,
-    dictionary: dictionary
-});
+    zpt.run({
+        root: document.body,
+        dictionary: dictionary
+    });
 
 Then browserify that file to build the final js file. And the html file is:
 
 sample.html
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
     <html>
         <head>
             <meta charset="utf-8">
             <title>Some ZPT-JS examples</title>
-            
+           
             <script src="sample.js" defer></script>
         </head>
         <body>
