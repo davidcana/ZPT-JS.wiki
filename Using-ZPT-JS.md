@@ -1,36 +1,41 @@
 But, how can we use ZPT-JS? The `dictionary` is used to define global variables.
 
-    <!DOCTYPE html>
+An example of invoking ZPT-JS using require:
+
+"use strict";
+
+var zpt = require( 'zpt' );
+
+var dictionary = { 
+    aString: "string",
+    doggy: false,
+    number1: 1,
+    number100: 100,
+    user: {
+        name: "Bob", 
+        age: function( ){
+            return 25;
+        }
+    },
+    items: [ 'item0', 'item1', 'item2' ]
+};
+    
+zpt.run({
+    root: document.body,
+    dictionary: dictionary
+});
+
+Then browserify that file to build the final js file. And the html file is:
+
+sample.html
+
+<!DOCTYPE html>
     <html>
         <head>
             <meta charset="utf-8">
             <title>Some ZPT-JS examples</title>
             
-            <script src="https://code.jquery.com/jquery-2.0.3.js"></script>
-            <script src="../dist/jspt.js"></script>
-            <script>
-            
-    $(function () {
-        "use strict";
-
-        var dictionary = { 
-            aString: "string",
-            doggy: false,
-            number1: 1,
-            number100: 100,
-            user: {
-                name: "Bob", 
-                age: function( ){
-                    return 25;
-                }
-            },
-            items: [ 'item0', 'item1', 'item2' ]
-        };
-
-        zpt.run( document.body, dictionary );
-    });
-
-            </script>
+            <script src="sample.js" defer></script>
         </head>
         <body>
             <h1>Some expressions</h1>
@@ -50,7 +55,10 @@ But, how can we use ZPT-JS? The `dictionary` is used to define global variables.
 
 The invokation of ZPT-JS is at:
     
-    zpt.run( document.body, dictionary );
+    zpt.run({
+        root: document.body,
+        dictionary: dictionary
+    });
     
 The first argument sets the DOM node where ZPT-JS will search its custom HTML tags. The second one is the dictionary, a Javascript object that will be available to all custom HTML tags of ZPT-JS. You can also run ZPT-JS as a Jquery plugin: 
 
