@@ -27,45 +27,38 @@ A main goal of ZPT-JS is not to break a valid HTML document. So, as HTML5 allows
 
 An example of ZPT-JS template:
 
+sample.js
+    "use strict";
+
+    var zpt = require( 'zpt' );
+
+    var dictionary = { 
+        aString: "string",
+        doggy: false,
+        number1: 1,
+        number100: 100,
+        user: {
+            name: "Bob", 
+            age: function( ){
+                return 25;
+            }
+        },
+        items: [ 'item0', 'item1', 'item2' ]
+    };
+
+    zpt.run({
+        root: document.body,
+        dictionary: dictionary
+    });
+
+sample.html
     <!DOCTYPE html>
     <html>
         <head>
             <meta charset="utf-8">
             <title>Some ZPT-JS examples</title>
 
-            <script src="https://code.jquery.com/jquery-2.0.3.js"></script>
-            <script src="../dist/zpt.js"></script>
-            <script>
-
-    $(function () {
-        "use strict";
-
-        var dictionary = { 
-            aString: "string",
-            number1: 1,
-            number100: 100,
-            user: {
-                name: "Bob", 
-                age: function( ){
-                    return 25;
-                }
-            },
-            items: [ 'item0', 'item1', 'item2' ],
-            tools: [ 
-                {name: "tool A", rent_url: "rent?id=1000"}, 
-                {name: "tool B", rent_url: "rent?id=1002"}, 
-                {name: "tool C", rent_url: "rent?id=1004"},
-                {name: "tool D", rent_url: "rent?id=1006"}
-            ]
-        };
-
-        ZPT.run({
-            root: document.body,
-            dictionary: dictionary
-        });
-    });
-
-            </script>
+            <script src="zpt.js"></script>
         </head>
         <body>
             <h1>Some expressions</h1>
