@@ -7,7 +7,7 @@ A `formatter` allows to format the evaluation of an expression. ZPT-JS includes 
 
 You can register other formatters of your own:
 
-    zptContext.registerFormatter( 
+    context.registerFormatter( 
         'myCustomFormatter', 
         function( value ){ 
             return "$" + value; }
