@@ -1,6 +1,6 @@
 But, how can we use ZPT-JS? The `dictionary` is used to define global variables.
 
-An example of invoking ZPT-JS using require:
+An example of invoking ZPT-JS using CommonJS in a browser environment:
 
     "use strict";
 
@@ -65,3 +65,43 @@ The first argument sets the DOM node where ZPT-JS will search its custom HTML ta
     $( 'body' ).zpt({
         dictionary: dictionary
     });
+
+That's OK. But... how can we use ZPT-JS at the server side (using node.js)? node-jsdom is needed when no browser is available:
+
+    "use strict";
+
+    var jsdom = require( 'node-jsdom' ).jsdom;
+
+    jsdom.env(
+        '<!doctype html>'
+	    + '<html>'
+   	    + '<body><h1 id="t1" data-tcontent="string:hello">a text</h1></body>'
+	    + '</html>', 
+        [ 'http://code.jquery.com/jquery.min.js' ], 
+        function( err, window ) {
+        
+            // Check if an error occurs
+            if ( err ) {
+                console.error( err );
+                return 1;
+            }
+
+            // Copy window to global
+            global.window = window;
+        
+            // Copy from window to local vars
+            var $ = window.$;
+            var document = window.document;
+
+            // Parse template
+            var zpt = require( 'zpt' );
+        
+            zpt.run({
+                root: document.body,
+                dictionary: {},
+                callback: function(){
+                    console.log( 'Done!' );
+                }
+            });
+        }
+    );
