@@ -105,3 +105,5 @@ That's OK. But... how can we use ZPT-JS at the server side (using node.js)? node
             });
         }
     );
+
+Take a look at [jsdom docs](https://www.npmjs.com/package/node-jsdom) for more info about jsdom.
