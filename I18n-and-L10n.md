@@ -38,9 +38,14 @@ i18n.js
         ' encontrado ' +
         '{ RES, plural, =0{ningún resultado} one{un único resultado} other{# resultados} }';
 
+    // Create I18n and i18nBundle instances
+    var i18nES = new I18n( 'es', msg[ 'es' ] );
+    var i18nEN = new I18n( 'en', msg[ 'en' ] );
+    var i18nBundle = new I18nBundle( i18nES, i18nEN );
+
+    // Init dictionary
     var dictionary = {
-        'i18n-ES': new zpt.I18n( 'es', msg[ 'es' ] ),
-        'i18n-EN': new zpt.I18n( 'en', msg[ 'en' ] )
+        'i18nBundle': i18nBundle
     };
 
     // Parse template
@@ -76,8 +81,9 @@ i18n.html
 
 Some remarks about this:
 
-*   The dictionary must contain at least one instance per supported language of `I18n` class. The constructor accepts 2 arguments; the first is the language of the messages and the second is a map (keys are the id of the messages and values the message themselves). The format of the messages must complain [ICU standards](http://userguide.icu-project.org/formatparse/messages).
-*   The `data-idomain` attribute defines the `I18n` to use.
+*   The dictionary must contain at least one instance of `I18nBundle` class. An instance of this class groups an instance of `I18n` class per supported language. The constructor of `I18n` class accepts 2 arguments; the first is the language of the messages and the second is a map (keys are the id of the messages and values the message themselves). The format of the messages must complain [ICU standards](http://userguide.icu-project.org/formatparse/messages).
+*   The `data-idomain` attribute defines the `I18nBundle` to use.
+*   The `data-ilanguage` attribute defines the current language to use.
 *   The `tr` expression evaluates an expression but then it searches that value into the messages.
 *   The expression `'Hello world!'` is a literal, but `'Results msg' ( GENDER 'male'; RES 10 )` is a little more complex:
     1.  The first item is the message id: `'Results msg'`.
@@ -96,22 +102,22 @@ Some examples of i18n tags in action:
 
 #### Working with domains
 
-In the previous example the domain was a simple `I18n` instance. This forces to use a big map with all the messages. This can be awful if the amount of messages is big. `data-idomain` tag supports also a list of `I18n` instances, so the messages will be searched in the same order.
+In the previous example the domain was a simple `I18nBundle` instance. This forces to use a big map with all the messages. This can be awful if the amount of messages is big. `data-idomain` tag supports also a list of `I18nBundle` instances, so the messages will be searched in the same order.
 
-Therefore, `data-idomain="i18n-ES1 i18n-ES2"` allows to organise your i18n messages in 2 maps. The first one can contain general messages and the second one more particular messages (for example).
+Therefore, `data-idomain="i18nBundle1 i18nBundle2"` allows to organise your i18n messages in 2 maps. The first one can contain general messages and the second one more particular messages (for example).
 
 `data-idomain` also supports nested definitions:
 
-    <div data-idomain="i18n-ES1">
+    <div data-idomain="i18nBundle1">
        <span data-tcontent="tr: 'Hello world!'">
             ¡Hola mundo!
        </span>
-       <span data-idomain="i18n-ES2" data-tcontent="tr: 'Hello world!'">
+       <span data-idomain="i18nBundle2" data-tcontent="tr: 'Hello world!'">
             ¡¡¡Hola mundo 2!!!
        </span>
     </div> 
 
-The first `data-tcontent` will search only in `i18n-ES1`. The second one will search first in `i18n-ES2` and if it is not found will search in `i18n-ES1`.
+The first `data-tcontent` will search only in `i18nBundle1`. The second one will search first in `i18nBundle2` and if it is not found will search in `i18nBundle1`.
 
 #### Loading messages from JSON files
 
@@ -129,10 +135,13 @@ ZPT-JS makes it easy loading i18n messages from JSON files:
     zpt.i18nHelper.loadAsync( jsonFiles , callback );
 
     function callback( i18nMap ){
-        
+
+        var i18nES =  new I18n( 'es', i18nMap[ esJSONFileName ] );
+        var i18nEN = new I18n( 'en', i18nMap[ enJSONFileName ] );
+        var i18nBundle = new I18nBundle( i18nES, i18nEN );
+
         var dictionary = {
-            'i18n-ES' : new zpt.I18n( 'es', i18nMap[ esJSONFileName ] ),
-            'i18n-EN' : new zpt.I18n( 'en', i18nMap[ enJSONFileName ] )
+            'i18nBundle': i18nBundle
         };
         
         zpt.run({
