@@ -46,12 +46,17 @@ Following the initial path element, path elements are either properties or metho
 
 The last element in a path expression may resolve to `null`, but if an intermediate element resolves to `null` an `Exception` will be thrown.
 
-#### Arrays
+#### Arrays and objects
 
 Array members may be accessed using the same syntax as in Javascript. Any number of dimensions are supported. The expression inside the array accessor may be any TALES expression and must evaluate to an integer value. If an array accessor is found modifying an object that is not an array an exception is thrown.
 
 *   `people[ 2 ]`
 *   `people[ index ]`
+
+Object properties may be accessed using the same syntax as in Javascript too.
+
+*   `user[ 'name' ]`
+*   `user[ member ]`
 
 ### Javascript expressions
 
