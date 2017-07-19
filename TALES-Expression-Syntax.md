@@ -116,16 +116,18 @@ All operators uses lazy evaluation. `OR` and `AND` expressions support 2 or more
 
 ### Comparison expressions
 
-The 3 available comparison expressions are:
+The 4 available comparison expressions are:
 
 *   `equals:` Checks if 2 or more integers are equals. If the values are not numbers, it checks if they are equals.
+*   `in:` Checks if a value is in a list of expressions.
 *   `greater:` Checks if a number is greater than another.
 *   `lower:` Checks if a number is lower than another.
 
 Some examples:
 
-*   `equals: assets liabilities anObject`
-*   `greater: 10 ( +: children pets )`
+*   `equals: assets liabilities anObject` -> `True` if `assets`, `liabilities` and `anObject` are all equals.
+*   `in: value 'option1' 'option2' 'option3'` -> `True` if `value` is `'option1'`, `'option2'` or `'option3'`.
+*   `greater: 10 ( +: children pets )` -> `True` if `10 > ( children + pets)`.
 
 ### JQuery expressions
 
