@@ -18,8 +18,22 @@ That macro generates an unordered list iterating through the `items` variable. L
 
 ### External macros
 
-External macros are defined at a different page that where they are invoked. It only differs how they are invoked; if we want to invoke the macro `list` defined in `macros.html` file:
+External macros are defined at a different page that where they are invoked. They only differ how they are invoked; if we want to invoke the macro `list` defined in `macros.html` file: 
 
-    <div data-tdefine="items [10 20 30]" data-muse-macro="list/macros.html">
+    <div data-tdefine="items [10 20 30]" data-muse-macro="'list@macros.html'">
         Macro goes here
     </div>
+
+Because external macro files are preloaded before the template is rendered, ZPT-JS must to know the list of external files invoked in the template. If we use literal string expressions or expressions that can be evaluated using only dictionary there is nothing to do. But if we use an expression that can not be resolved at first like this:
+
+    <div data-muse-macro="anObject/templateName">
+        Macro goes here
+    </div>
+
+If `anObject/templateName` evaluates to `aMacro@macros.html` and there is no rederence to `macros.html` in other macro invokations, that macro invokation will throw an exception: `Macros in URL 'macros.html' not preloaded!`. To resolve this issue we must set manually the list of external macro files we want to use when executing the ZPT call:
+
+    zpt.run({
+		root: document.body,
+		dictionary: dictionary,
+		declaredRemotePageUrls: [ 'macros.html', 'moreMacros.html' ]
+    });
