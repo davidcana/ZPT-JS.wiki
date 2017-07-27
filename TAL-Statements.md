@@ -39,3 +39,20 @@ Lists are very versatile:
 Don't forget to not use spaces inside ranges!
 
 *    `[ 1 : 3 ]` will not work!
+
+### Attributes
+
+ZPT's version of <code>data-tattributes</code> forces to uses key/values pairs. ZPT-JS also allows to use javascript objects. If we define a dictionary this way:
+
+    var dictionary = { 
+        textareaAttrs: {
+            rows: 10,
+            cols: 100
+        }
+    };
+
+...we can use this in a template:
+
+    <textarea data-tattributes="placeholder 'Write something here!';
+                            textareaAttrs;
+                            maxlength 200"></textarea>
