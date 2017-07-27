@@ -54,5 +54,5 @@ ZPT's version of <code>data-tattributes</code> forces to uses key/values pairs. 
 ...we can use this in a template:
 
     <textarea data-tattributes="placeholder 'Write something here!';
-                            textareaAttrs;
-                            maxlength 200"></textarea>
+                                textareaAttrs;
+                                maxlength 200"></textarea>
