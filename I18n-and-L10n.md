@@ -82,8 +82,8 @@ i18n.html
 Some remarks about this:
 
 *   The dictionary must contain at least one instance of `I18nBundle` class. An instance of this class groups an instance of `I18n` class per supported language. The constructor of `I18n` class accepts 2 arguments; the first is the language of the messages and the second is a map (keys are the id of the messages and values the message themselves). The format of the messages must complain [ICU standards](http://userguide.icu-project.org/formatparse/messages).
-*   The `data-idomain` attribute defines the `I18nBundle` to use.
-*   The `data-ilanguage` attribute defines the current language to use.
+*   The `data-idomain` attribute defines the `I18nBundle` to use. It also can define one or several `I18n` instances or an array of them.
+*   The `data-ilanguage` attribute defines the current language to use. It is needed when `data-idomain` contains a `I18nBundle` instance, it is useless when we use `I18n` instances.
 *   The `tr` expression evaluates an expression but then it searches that value into the messages.
 *   The expression `'Hello world!'` is a literal, but `'Results msg' ( GENDER 'male'; RES 10 )` is a little more complex:
     1.  The first item is the message id: `'Results msg'`.
