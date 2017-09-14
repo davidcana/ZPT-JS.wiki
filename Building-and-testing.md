@@ -7,3 +7,5 @@ ZPT-JS uses [Grunt](http://gruntjs.com/) as task runner tool. If you want to mod
     $ grunt compress          // Compress files and folders of this project into dist/zpt_yyyy-mm-dd_hhmm.tar.gz
 
 ZPT-JS uses [QUnit](https://qunitjs.com/) as testing framework. For testing ZPT-JS open `test/index.html` or `http://localhost:9000/test/` with your favourite browser.
+
+All tests passed using recient versions of Mozilla Firefox (55.0.2, 64-bit). Perhaps some tests fail using other browsers!
