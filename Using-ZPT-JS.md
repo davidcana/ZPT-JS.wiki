@@ -83,7 +83,7 @@ If we don't use external macros ZPT-JS executes synchronously: no external file 
 
     zptParser.init(
         function(){
-            zptParser.runSync();
+            zptParser.run();
             [ your code here ]
         }
     );
