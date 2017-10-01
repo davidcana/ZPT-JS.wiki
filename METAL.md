@@ -32,8 +32,16 @@ Because external macro files are preloaded before the template is rendered, ZPT-
 
 If `anObject/templateName` evaluates to `aMacro@macros.html` and there is no rederence to `macros.html` in other macro invokations, that macro invokation will throw an exception: `Macros in URL 'macros.html' not preloaded!`. To resolve this issue we must set manually the list of external macro files we want to use when executing the ZPT call:
 
-    zpt.run({
-		root: document.body,
-		dictionary: dictionary,
-		declaredRemotePageUrls: [ 'macros.html', 'moreMacros.html' ]
+    var zptParser = zpt.buildParser({
+        root: document.body,
+        dictionary: dictionary,
+        declaredRemotePageUrls: [ 'macros.html', 'moreMacros.html' ]
     });
+
+    zptParser.init(
+        function(){
+            zptParser.run();
+            [ your code here ]
+        }
+    );
+
