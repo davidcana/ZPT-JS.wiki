@@ -24,7 +24,7 @@ External macros are defined at a different page that where they are invoked. The
         Macro goes here
     </div>
 
-Because external macro files are preloaded before the template is rendered, ZPT-JS must to know the list of external files invoked in the template. If we use literal string expressions or expressions that can be evaluated using only dictionary there is nothing to do. But if we use an expression that can not be resolved at first like this:
+Because external macro files must be preloaded before the template is rendered, ZPT-JS must to know the list of external files invoked in the template. If we use literal string expressions or expressions that can be evaluated using only dictionary there is nothing to do. But if we use an expression that can not be resolved at first like this:
 
     <div data-muse-macro="anObject/templateName">
         Macro goes here
