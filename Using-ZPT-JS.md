@@ -120,11 +120,10 @@ That's OK. But... how can we use ZPT-JS at the server side (using node.js)? node
         
             zpt.run({
                 root: document.body,
-                dictionary: {},
-                callback: function(){
-                    console.log( 'Done!' );
-                }
+                dictionary: {}
             });
+
+            console.log( 'Done!' );
         }
     );
 
