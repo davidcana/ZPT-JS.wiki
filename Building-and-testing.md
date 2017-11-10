@@ -2,7 +2,7 @@ At first use the next command to initialize a [beefy server](http://didact.us/be
 
     $ npm run start
 
-ZPT-JS uses [QUnit](https://qunitjs.com/) as testing framework. For testing ZPT-JS open `test/index.html` or `http://localhost:9000/test/` with your favourite browser. All tests passed using last versions of Mozilla Firefox (55.0.2, 64-bit). Perhaps some tests fail using other browsers!
+ZPT-JS uses [QUnit](https://qunitjs.com/) as testing framework. For testing ZPT-JS open `test/index.html` or [http://localhost:9000/test/](http://localhost:9000/test/) with your favourite browser. All tests passed using last versions of Mozilla Firefox (55.0.2, 64-bit). Perhaps some tests fail using other browsers!
 
 ZPT-JS uses [Grunt](http://gruntjs.com/) as task runner tool. If you want to modify and rebuild ZPT-JS the next command lines are useful:
 
