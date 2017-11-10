@@ -1,4 +1,4 @@
-At first use the next command to initialize a [http://didact.us/beefy/](beefy server) (port 9966) to make it easy to test ZPT-JS without browserifying by hand and a [https://www.npmjs.com/package/http-server](HTTP server) (port 9000) to serve static files (HTML, CSS and JSON files) 
+At first use the next command to initialize a [beefy server](http://didact.us/beefy/) (port 9966) to make it easy to test ZPT-JS without browserifying by hand and a [HTTP server](https://www.npmjs.com/package/http-server) (port 9000) to serve static files (HTML, CSS and JSON files) 
 
     $ npm run start
 
