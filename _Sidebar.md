@@ -2,7 +2,8 @@
 
 1. [Intro](/davidcana/ZPT-JS/wiki/Intro)
 1. [Using ZPT-JS](/davidcana/ZPT-JS/wiki/Using-ZPT-JS)
-1. [ZPT-JS tags](/davidcana/ZPT-JS/wiki/ZPT-JS-tags)
+1. [Using ZPT's original tags](/davidcana/ZPT-JS/wiki/Using-ZPT-JS)
+1. [ZPT-JS tags](/davidcana/ZPT-JS/wiki/Using-ZPT's-original-tags)
 1. [Evaluation order](/davidcana/ZPT-JS/wiki/Evaluation-order)
 1. [TALES Expression Syntax](/davidcana/ZPT-JS/wiki/TALES-Expression-Syntax)
 1. [TAL Statements](/davidcana/ZPT-JS/wiki/TAL-Statements)
