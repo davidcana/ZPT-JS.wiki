@@ -70,7 +70,7 @@ URLs are by default relative to current URL. You can also use absolute URLs:
 
 And in your HTML code:
 
-    &lt;div data-muse-macro="'myMacro@/path/to/your/macro/macros.html'"&gt;
+    <div data-muse-macro="'myMacro@/path/to/your/macro/macros.html'">
         Macro goes here
-    &lt;/div&gt;
+    </div>
 
