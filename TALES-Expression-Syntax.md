@@ -149,3 +149,9 @@ ZPT-JS supports some jquery expressions:
 ### Other expressions
 
 String expressions behave exactly as in ZPT. Python expressions are not supported in ZPT-JS.
+
+### The window object
+
+ZPT-JS register the `window` object automatically, so global variables defined via javascript can be used easily:
+
+    <div data-tcontent="window/globalVar">a string</div>
