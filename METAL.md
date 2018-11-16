@@ -59,3 +59,18 @@ If `anObject/templateName` evaluates to `aMacro@macros.html` and there is no red
         }
     );
 
+URLs are by default relative to current URL. You can also use absolute URLs:
+
+    var zptParser = zpt.buildParser({
+        root: document.body,
+        dictionary: dictionary,
+        declaredRemotePageUrls: [ '/path/to/your/macro/macros.html' ]
+    });
+    ...
+
+And in your HTML code:
+
+    &lt;div data-muse-macro="'myMacro@/path/to/your/macro/macros.html'"&gt;
+        Macro goes here
+    &lt;/div&gt;
+
