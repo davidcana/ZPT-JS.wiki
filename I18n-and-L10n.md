@@ -81,9 +81,9 @@ i18n.html
 
 Some remarks about this:
 *   The dictionary must contain a source of i18n resources. ZPT-JS supports these types:
-        *  An instance of `I18n` class. Each instance includes all i18n strings in an i18n file in JSON format. The constructor of `I18n` class accepts 2 arguments; the first is the language of the messages and the second is a map (keys are the id of the messages and values the message themselves). The format of the messages must complain [ICU standards](http://userguide.icu-project.org/formatparse/messages).
-        *  An array of instances of `I18n` classes.
-        *  An instance of `I18nBundle` class. An instance of this class groups an instance of `I18n` class per supported language. They are useful to support using several languages in a template.
+        1  An instance of `I18n` class. Each instance includes all i18n strings in an i18n file in JSON format. The constructor of `I18n` class accepts 2 arguments; the first is the language of the messages and the second is a map (keys are the id of the messages and values the message themselves). The format of the messages must complain [ICU standards](http://userguide.icu-project.org/formatparse/messages).
+        2  An array of instances of `I18n` classes.
+        3  An instance of `I18nBundle` class. An instance of this class groups an instance of `I18n` class per supported language. They are useful to support using several languages in a template.
 *   The `data-idomain` attribute defines the `I18nBundle` to use. It also can define one or several `I18n` instances or an array of them.
 *   The `data-ilanguage` attribute defines the current language to use. It is needed when `data-idomain` contains a `I18nBundle` instance, it is useless when we use `I18n` instances.
 *   The `tr` expression evaluates an expression but then it searches that value into the messages.
