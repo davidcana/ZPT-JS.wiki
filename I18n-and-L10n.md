@@ -167,7 +167,7 @@ ZPT-JS makes it easy loading i18n messages from JSON files:
 		}
 	);
 
-ZPT will add to register these vars:
+ZPT will add to dictionary these vars:
 
 *   _i18nES1_. Includes all texts from _es1.json_ file.
 *   _i18nES2_. Includes all texts from _es2.json_ file.
