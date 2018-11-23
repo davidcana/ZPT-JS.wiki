@@ -133,32 +133,53 @@ The first `data-tcontent` will search only in `i18nBundle1`. The second one will
 
 ZPT-JS makes it easy loading i18n messages from JSON files:
 
-    "use strict";
+	"use strict";
 
-    var zpt = require( 'zpt' );
+	var zpt = require( '../../../js/app/main.js' );
 
-    var esJSONFileName = 'i18n/es1.json';
-    var enJSONFileName = 'i18n/en1.json';
+	var dictionary = {
+		...
+	};
 
-    var jsonFiles = [ esJSONFileName , enJSONFileName ];
+	var zptParser = zpt.buildParser({
+		root: document.body,
+		dictionary: dictionary,
+		i18n: {
+		    urlPrefix: './i18n/',
+		    files: {
+		        'es': [ 'es1.json', 'es2.json' ],
+		        'en': [ 'en1.json', 'en2.json' ]
+		    }
+		}
+	});
 
-    zpt.i18nHelper.loadAsync( jsonFiles , callback );
+	zptParser.init(
+		function(){
+		
+		    // Add I18nBundle instances to dictionary
+		    var dictionaryExtension = {
+		        i18nBundle1: new I18nBundle( dictionary.i18nES1, dictionary.i18nEN1 ),
+		        i18nBundle2: new I18nBundle( dictionary.i18nES2, dictionary.i18nEN2 )
+		    };
+		    $.extend( true, dictionary, dictionaryExtension );
+		        
+		    zptParser.run();
+		}
+	);
 
-    function callback( i18nMap ){
+ZPT will add to register these vars:
 
-        var i18nES =  new I18n( 'es', i18nMap[ esJSONFileName ] );
-        var i18nEN = new I18n( 'en', i18nMap[ enJSONFileName ] );
-        var i18nBundle = new I18nBundle( i18nES, i18nEN );
+*   _i18nES1_. Includes all texts from _es1.json_ file.
+*   _i18nES2_. Includes all texts from _es2.json_ file.
+*   _i18nEN1_. Includes all texts from _en1.json_ file.
+*   _i18nEN2_. Includes all texts from _en2.json_ file.
+*   _i18nESArray_. An array with all spanish texts, in this example _[ i18nES2, i18nES1 ]_.
+*   _i18nENArray_. An array with all english texts, in this example _[ i18nEN2, i18nEN1 ]_.
+*   _i18nArray_. An array with all texts defined only if only one language is present. In this example it would not be defined, there are 2 languages.
 
-        var dictionary = {
-            'i18nBundle': i18nBundle
-        };
-        
-        zpt.run({
-            root: document.body,
-            dictionary: dictionary
-        });
-    }
+The order in arrays is inverted: first the last files, then the first.
+
+The bundles (_i18nBundle1_ and _i18nBundle2_) are not required, add to the dictionary if you need them.
 
 #### Numbers
 
