@@ -102,6 +102,14 @@ Some examples of i18n tags in action:
 *   `<body data-ton-error="tr: 'Oh, noooo!'">` sets the i18n message of `'Oh, noooo!'` as the message to show if an error occurs.
 *   `<span data-treplace="tr: 'Hello world!'"></span>`replaces the `span` tag by the i18n message of `'Hello world!'`.
 
+Some examples of valid `data-idomain` attributes:
+
+*   `data-idomain="i18nES1"` Defines an instance of `I18n` class as the source of i18n strings.
+*   `data-idomain="i18nES2 i18nES1"` Defines 2 instances of `I18n` class as the source of i18n strings. ZPT will use the _i18nES2_ instance first; if the string is not found will be use _i18nES1_ instance.
+*   `data-idomain="i18nBundle1"` Defines an instance of `I18nBundle` class as the source of i18n strings.
+*   `data-idomain="i18nBundle2 i18nBundle1"`Defines 2 instances of `I18nBundle` class as the source of i18n strings.
+*   `data-idomain="i18nESArray"` Defines an array of instances of `I18n` class as the source of i18n strings. ZPT will use the first instance in the array; if the string is not found will be use the next instance until it is found.
+
 #### Working with domains
 
 In the previous example the domain was a simple `I18nBundle` instance. This forces to use a big map with all the messages. This can be awful if the amount of messages is big. `data-idomain` tag supports also a list of `I18nBundle` instances, so the messages will be searched in the same order.
