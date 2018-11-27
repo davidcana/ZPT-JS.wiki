@@ -74,7 +74,7 @@ And in your HTML code:
         Macro goes here
     </div>
 
-`Context` object provides a method to set a prefix to all relative URLs:
+`Context` object provides a conf property to set a prefix to all relative URLs:
 
     context.getConf().externalMacroPrefixURL = '/path/to/your/templates/';
 
