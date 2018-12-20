@@ -79,4 +79,18 @@ And in your HTML code:
     context.getConf().externalMacroPrefixURL = '/path/to/your/templates/';
 
 Then if you use an URL like `macros.html` it will be replaced by `/path/to/your/templates/macros.html`.
- 
+
+Optionally you can add a fail callback function to manage initialization errors:
+
+    zptParser.init(
+	function(){
+	    zptParser.run();
+	    [ your code here ]
+	},
+	function( msg ){
+	    [ your code to manage initialization errors here ]
+	}
+    );
+
+`msg` is the error message.
+
