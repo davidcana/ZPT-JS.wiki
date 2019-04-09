@@ -31,7 +31,7 @@ External macro files must be preloaded before the template is rendered, so code 
         dictionary: dictionary,
         callback: function(){
             zpt.run();
-           [ your code here ]
+            [ your code here ]
         }
     });
 
