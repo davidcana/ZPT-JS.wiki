@@ -27,12 +27,12 @@ External macros are defined at a different page that where they are invoked. The
 External macro files must be preloaded before the template is rendered, so code is async:
 
     zpt.run({
-	root: document.body,
-	dictionary: dictionary,
-	callback: function(){
-	    zpt.run();
-	    [ your code here ]
-	}
+        root: document.body,
+        dictionary: dictionary,
+        callback: function(){
+            zpt.run();
+           [ your code here ]
+        }
     });
 
 Because external macro files must be preloaded before the template is rendered, ZPT-JS must to know the list of external files invoked in the template. If we use literal string expressions or expressions that can be evaluated using only dictionary there is nothing to do. But if we use an expression that can not be resolved at first like this:
