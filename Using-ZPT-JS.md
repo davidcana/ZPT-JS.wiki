@@ -73,20 +73,19 @@ The first argument sets the DOM node where ZPT-JS will search its custom HTML ta
         dictionary: dictionary
     });
 
-If we don't use external macros ZPT-JS executes synchronously: no external file needs to be loaded. But if we use at least one external macro ZPT-JS needs to load one or more external files using HTTP. This makes ZPT-JS code executes asynchronously. Keep in mind this! An alternative method to deal with this is to call ZPT-JS like this:
+If we don't use external macros ZPT-JS executes synchronously: no external file needs to be loaded. But if we use at least one external macro ZPT-JS needs to load one or more external files using HTTP. This makes ZPT-JS code executes asynchronously. Keep in mind this! To deal with this take a look at:
 
-    var zptParser = zpt.buildParser({
+    zpt.run({
         root: document.body,
         dictionary: dictionary,
-        declaredRemotePageUrls: [ 'externalMacros-definitions2.html', 'externalMacros-definitions3.html' ]
-    });
-
-    zptParser.init(
-        function(){
-            zptParser.run();
+        declaredRemotePageUrls: [ 'externalMacros-definitions2.html', 'externalMacros-definitions3.html' ],
+        callback: function(){
+            zpt.run();
             [ your code here ]
         }
-    );
+    });
+
+First invokation of `zpt.run` preload `externalMacros-definitions2.html` and `externalMacros-definitions3.html`. The second one (inside the callback) renders the HTML after preloading.
 
 That's OK. But... how can we use ZPT-JS at the server side (using node.js)? node-jsdom is needed when no browser is available:
 
