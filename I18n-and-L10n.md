@@ -133,39 +133,26 @@ The first `data-tcontent` will search only in `i18nBundle1`. The second one will
 
 ZPT-JS makes it easy loading i18n messages from JSON files:
 
-	"use strict";
+    zpt.run({
+        root: document.body,
+        dictionary: dictionary,
+        i18n: {
+            urlPrefix: './i18n/',
+            files: {
+                'es': [ 'es1.json', 'es2.json' ],
+                'en': [ 'en1.json', 'en2.json' ]
+            }
+        },
+        callback: function(){
 
-	var zpt = require( '../../../js/app/main.js' );
+            // Add I18nBundle instances to dictionary
+            dictionary.i18nBundle1 = new I18nBundle( dictionary.i18nES1, dictionary.i18nEN1 );
+            dictionary.i18nBundle2 = new I18nBundle( dictionary.i18nES2, dictionary.i18nEN2 );
 
-	var dictionary = {
-		...
-	};
-
-	var zptParser = zpt.buildParser({
-		root: document.body,
-		dictionary: dictionary,
-		i18n: {
-		    urlPrefix: './i18n/',
-		    files: {
-		        'es': [ 'es1.json', 'es2.json' ],
-		        'en': [ 'en1.json', 'en2.json' ]
-		    }
-		}
-	});
-
-	zptParser.init(
-		function(){
-		
-		    // Add I18nBundle instances to dictionary
-		    var dictionaryExtension = {
-		        i18nBundle1: new I18nBundle( dictionary.i18nES1, dictionary.i18nEN1 ),
-		        i18nBundle2: new I18nBundle( dictionary.i18nES2, dictionary.i18nEN2 )
-		    };
-		    $.extend( true, dictionary, dictionaryExtension );
-		        
-		    zptParser.run();
-		}
-	);
+            // Run ZPT
+            zpt.run();
+        }
+    });
 
 ZPT will add to dictionary these vars:
 
