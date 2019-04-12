@@ -134,6 +134,7 @@ The first `data-tcontent` will search only in `i18nBundle1`. The second one will
 ZPT-JS makes it easy loading i18n messages from JSON files:
 
     zpt.run({
+        command: 'preload',
         root: document.body,
         dictionary: dictionary,
         i18n: {
