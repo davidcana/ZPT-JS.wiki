@@ -76,6 +76,7 @@ The first argument sets the DOM node where ZPT-JS will search its custom HTML ta
 If we don't use external macros ZPT-JS executes synchronously: no external file needs to be loaded. But if we use at least one external macro ZPT-JS needs to load one or more external files using HTTP. This makes ZPT-JS code executes asynchronously. Keep in mind this! To deal with this take a look at:
 
     zpt.run({
+        command: 'preload',
         root: document.body,
         dictionary: dictionary,
         declaredRemotePageUrls: [ 'externalMacros-definitions2.html', 'externalMacros-definitions3.html' ],
