@@ -88,6 +88,25 @@ If we don't use external macros ZPT-JS executes synchronously: no external file 
 
 First invokation of `zpt.run` preload `externalMacros-definitions2.html` and `externalMacros-definitions3.html`. The second one (inside the callback) renders the HTML after preloading.
 
+Sometimes we need to render some DOM elements several times, but not the whole root element. This can be done this way:
+
+    // First execution: render the body
+    zpt.run({
+        root: document.body,
+        dictionary: dictionary
+    });
+
+    [ your code here ]
+    
+    // Second execution: render only some elements
+    zpt.run({
+        command: 'partialRender',
+        target: [ 
+            document.getElementById( 'id1' ), 
+            document.getElementById( 'id2' )
+        ]
+    });
+
 That's OK. But... how can we use ZPT-JS at the server side (using node.js)? node-jsdom is needed when no browser is available:
 
     "use strict";
