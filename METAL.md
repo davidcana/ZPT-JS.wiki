@@ -27,6 +27,7 @@ External macros are defined at a different page that where they are invoked. The
 External macro files must be preloaded before the template is rendered, so code is async:
 
     zpt.run({
+        command: 'preload',
         root: document.body,
         dictionary: dictionary,
         callback: function(){
@@ -44,6 +45,7 @@ Because external macro files must be preloaded before the template is rendered, 
 If `anObject/templateName` evaluates to `aMacro@macros.html` and there is no rederence to `macros.html` in other macro invokations, that macro invokation will throw an exception: `Macros in URL 'macros.html' not preloaded!`. To resolve this issue we must set manually the list of external macro files we want to use when executing the ZPT call:
 
     zpt.run({
+        command: 'preload',
         root: document.body,
         dictionary: dictionary,
         declaredRemotePageUrls: [ 'macros.html', 'moreMacros.html' ],
@@ -56,6 +58,7 @@ If `anObject/templateName` evaluates to `aMacro@macros.html` and there is no red
 URLs are by default relative to current URL. You can also use absolute URLs:
 
     zpt.run({
+        command: 'preload',
         root: document.body,
         dictionary: dictionary,
         declaredRemotePageUrls: [ '/path/to/your/macro/macros.html' ],
@@ -80,6 +83,7 @@ Then if you use an URL like `macros.html` it will be replaced by `/path/to/your/
 Optionally you can add a fail callback function to manage initialization errors:
 
     zpt.run({
+        command: 'preload',
         root: document.body,
         dictionary: dictionary,
         callback: function(){
