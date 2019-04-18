@@ -1,12 +1,45 @@
 All TAL statements behave almost exactly as in ZPT, except:
 
-*   `tal:no-call`: not yet implemented
 *   `data-tcondition` and `data-tomit-tag`: must cast their expression to a boolean, which follows the rules described for [Not expressions](/davidcana/ZPT-JS/wiki/TALES-Expression-Syntax#user-content-not-expressions).
 *   `data-treplace` and `data-tomit-tag`: because ZPT-JS modifies directly the template (ZPT generates a new document), these tags are REMOVED when they are not inside a macro definition. So if you update the dictionary a run ZPT-JS a second time these tags does not exist yet. If you need this to work place `data-treplace` and `data-tomit-tag` inside a macro definition and invoke it. See [macros](/davidcana/ZPT-JS/wiki/METAL).
 
 ### Repeat expressions
 
 There are a few minor variations for `tal:repeat`. The repeat expression must evaluate to an array.
+
+*   The repeat expression must evaluate to an array.
+*   The repeat variable does not exist, use `[item-name]-repeat` variable:
+
+            <table>
+                <tr>
+                    <th>Value</th>
+                    <th>Index</th>
+                    <th>Number</th>
+                    <th>Even index</th>
+                    <th>Odd index</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Length</th>
+                    <th>Letter</th>
+                    <th>Capital Letter</th>
+                    <th>Roman</th>
+                    <th>Capital Roman</th>
+                </tr>
+                <tr data-trepeat="item tools">
+                    <td class="value" data-tcontent="item/name">value</td>
+                    <td class="index" data-tcontent="item-repeat/index()">index</td>
+                    <td class="number" data-tcontent="item-repeat/number()">number</td>
+                    <td class="isEven" data-tcontent="item-repeat/even()">even</td>
+                    <td class="isOdd" data-tcontent="item-repeat/odd()">odd</td>
+                    <td class="isStart" data-tcontent="item-repeat/start()">start</td>
+                    <td class="isEnd" data-tcontent="item-repeat/end()">end</td>
+                    <td class="getLength" data-tcontent="item-repeat/length()">length</td>
+                    <td class="getLetter" data-tcontent="item-repeat/letter()">letter</td>
+                    <td class="getCapitalLetter" data-tcontent="item-repeat/Letter()">capital letter</td>
+                    <td class="getRoman" data-tcontent="item-repeat/roman()">roman</td>
+                    <td class="getCapitalRoman" data-tcontent="item-repeat/Roman()">capitalRoman</td>
+                </tr>
+            </table>
 
 ### Lists expressions
 
