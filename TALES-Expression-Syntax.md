@@ -15,7 +15,6 @@ Integer, float and boolean literals are defined in the same way as in the Javasc
 
 A variable is either predefined, defined via a `data-tdefine` attribute, or passed in to the template at runtime. The following variables are predefined:
 
-*   `repeat` see [ZPT reference](https://docs.zope.org/zope2/zope2book/AppendixC.html#repeat-repeat-an-element)
 *   `context`. An object with some utility methods. Mainly for internal use.
 *   `window`. The window object.
 
