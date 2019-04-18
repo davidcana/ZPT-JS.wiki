@@ -16,6 +16,8 @@ Integer, float and boolean literals are defined in the same way as in the Javasc
 A variable is either predefined, defined via a `data-tdefine` attribute, or passed in to the template at runtime. The following variables are predefined:
 
 *   `repeat` see [ZPT reference](https://docs.zope.org/zope2/zope2book/AppendixC.html#repeat-repeat-an-element)
+*   `context`. An object with some utility methods. Mainly for internal use.
+*   `window`. The window object.
 
 The `here` variable (the context) is not defined in ZPT-JS; it is implicit. The scope of all variables in dictionary is global. Take a look to examples to understand how you can define variables of the dictionary.
 The scope of the variables defined via a `data-tdefine` attribute is local. An example:
@@ -34,7 +36,7 @@ Global variables are also implemented. Their scope is all document after their d
     </div>
     <span data-treplace="a">5</span>
 
-The following variables are defined in ZPT but not in ZPT-JS: `here, template, resolver, options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in ZPT-JS: `nothing, default, attrs`. If you need these, holler.
+The following variables are defined in ZPT but not in ZPT-JS: `here, template, resolver, options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in ZPT-JS: `nothing, default, attrs`. 
 
 #### Path traversal
 Following the initial path element, path elements are either properties or methods of the preceding object. Examples:
